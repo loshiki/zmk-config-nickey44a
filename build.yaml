@@ -29,7 +29,7 @@ include:
   - board: seeeduino_xiao_ble
     shield: settings_reset
     artifact-name: settings_reset
-- board: seeeduino_xiao_ble
-  shield: nickey44a_r rgbled_adapter
-  snippet: zmk-usb-logging
-  cmake-args: -DCONFIG_ZMK_LOG_LEVEL=4
+  - board: seeeduino_xiao_ble
+    shield: nickey44a_r rgbled_adapter
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_ZMK_LOG_LEVEL=4
