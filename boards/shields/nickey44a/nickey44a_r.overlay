@@ -57,15 +57,15 @@
 &pinctrl {
     lpps_i2c_default: lpps_i2c_default {
         group1 {
-            psels = <NRF_PSEL(TWIM_SDA, 0, 9)>,
-                    <NRF_PSEL(TWIM_SCL, 0, 10)>;
+            psels = <NRF_PSEL(TWIM_SDA, 0, 10)>,
+                    <NRF_PSEL(TWIM_SCL, 0, 9)>;
         };
     };
 
     lpps_i2c_sleep: lpps_i2c_sleep {
         group1 {
-            psels = <NRF_PSEL(TWIM_SDA, 0, 9)>,
-                    <NRF_PSEL(TWIM_SCL, 0, 10)>;
+            psels = <NRF_PSEL(TWIM_SDA, 0, 10)>,
+                    <NRF_PSEL(TWIM_SCL, 0, 9)>;
             low-power-enable;
         };
     };
