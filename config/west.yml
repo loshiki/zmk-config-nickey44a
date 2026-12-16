@@ -19,5 +19,8 @@ manifest:
     - name: zmk-driver-lpps
       remote: sekigon-gonnoc
       revision: 7a4a67c3868edbe53fce5b96c5085336705efbd2
+    - name: zmk-driver-kscan-4-direction-switch
+      remote: sekigon-gonnoc
+      revision: master
   self:
     path: config
