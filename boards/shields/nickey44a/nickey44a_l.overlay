@@ -48,5 +48,5 @@
             kscan = <&kscan1>;
             row-offset = <4>;
         };
-    }
+    };
 };
