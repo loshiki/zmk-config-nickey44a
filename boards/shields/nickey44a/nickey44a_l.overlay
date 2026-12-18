@@ -1,52 +1,46 @@
 #include "nickey44a.dtsi"
 
 &kscan0 {
-        col-gpios
-            = <&xiao_d 1 GPIO_ACTIVE_HIGH>
-            , <&xiao_d 2 GPIO_ACTIVE_HIGH>
-            , <&xiao_d 3 GPIO_ACTIVE_HIGH>
-            , <&xiao_d 4 GPIO_ACTIVE_HIGH>
-            , <&xiao_d 5 GPIO_ACTIVE_HIGH>
-            , <&xiao_d 6 GPIO_ACTIVE_HIGH>
-            ;
+    col-gpios
+        = <&xiao_d 1 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 2 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 3 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 4 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 5 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 6 GPIO_ACTIVE_HIGH>
+        ;
 };
 
-
 / {
-    chosen {
-        zmk,kscan = &kscan2;
-    };
-
-    // Key matrix setting
-    // kscan0: kscan0
-    
-    kscan1: kscan1 {
+    kscan_4dir: kscan_4dir {
         compatible = "zmk,kscan-4-direction-switch";
 
-        up-gpios    = <&gpio0 19  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-        down-gpios  = <&gpio1 9  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-        left-gpios  = <&gpio0 19  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
-                      <&gpio1 9  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-        right-gpios = <&gpio1 1 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-        push-gpios  = <&gpio0 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        up-gpios    = <&gpio0 9  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        down-gpios  = <&gpio1 1  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        left-gpios  = <&gpio0 9  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+                      <&gpio1 1  (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        right-gpios = <&gpio0 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        push-gpios  = <&gpio0 19 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
 
         wakeup-source;
     };
 
-    kscan2: kscan2 {
-        compatible = "zmk,kscan-composite";    
+    kscan_composite: kscan_composite {
+        compatible = "zmk,kscan-composite";
         rows = <5>;
         columns = <6>;
 
-        // 5x6 Matrix
         matrix {
             kscan = <&kscan0>;
         };
 
-        // Add 4-direction switch row. (col0: up, col1: down, col2: left, col3: right, col4:push)
-        4-direction {
-            kscan = <&kscan1>;
+        four_direction {
+            kscan = <&kscan_4dir>;
             row-offset = <4>;
         };
     };
+};
+
+&physical_layout0 {
+    kscan = <&kscan_composite>;
 };
