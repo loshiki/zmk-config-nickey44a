@@ -12,6 +12,10 @@
 };
 
 / {
+    chosen {
+        zmk,kscan = &kscan_composite;
+    };
+    
     kscan_4dir: kscan_4dir {
         compatible = "zmk,kscan-4-direction-switch";
 
