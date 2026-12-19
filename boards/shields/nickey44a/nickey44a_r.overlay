@@ -29,6 +29,8 @@
     trackpoint0: trackpoint0 {
         compatible = "cormoran,physical-layout-trackball";
         display-name = "TrackPoint";
+        linked-device-identifiers = "mouse";
+        linked-subsystems = "cormoran_rip";
         size = <60>;
         x = <700>;
         y = <100>;
