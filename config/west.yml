@@ -81,8 +81,5 @@ manifest:
     - name: zmk-module-settings-rpc
       remote: cormoran
       revision: main
-    - name: zmk-feature-module-physical-layout
-      remote: cormoran
-      revision: main
   self:
     path: config
