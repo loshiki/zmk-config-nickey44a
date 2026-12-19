@@ -17,6 +17,7 @@
             input-processors = <&zip_x_scaler 0 1>,
                                <&zip_y_scaler 1 8>,
                                <&zip_xy_to_scroll_mapper>;
+                               <&scroll_runtime_input_processor>;
         };
 
         status = "okay";
@@ -73,4 +74,12 @@
 // Zephyr 4.x: P0.09/P0.10 (NFC) を GPIO として使う
 &uicr {
     nfct-pins-as-gpios;
+};
+
+trackpoint0: trackpoint0 {
+    compatible = "cormoran,physical-layout-trackball";
+    display-name = "TrackPoint";
+    size = <60>;
+    x = <700>;
+    y = <100>;
 };
