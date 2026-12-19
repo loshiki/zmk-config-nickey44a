@@ -1,7 +1,9 @@
 #include <zephyr/dt-bindings/i2c/i2c.h>
 #include <zephyr/dt-bindings/pinctrl/nrf-pinctrl.h>
+#include <dt-bindings/zmk/input.h>
 #include <dt-bindings/zmk/input_transform.h>
 #include <input/processors.dtsi>
+#include <input/processors/runtime-input-processor.dtsi>
 
 #include "nickey44a.dtsi"
 
@@ -11,6 +13,7 @@
         device = <&pointing_device>;
         input-processors = <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
                            <&zip_xy_scaler 1 2>;
+                           <&mouse_runtime_input_processor>;
 
         mo2_scroll {
             layers = <2>;
@@ -21,6 +24,15 @@
         };
 
         status = "okay";
+    };
+    
+    // DYA Studio のプレビューにスティックを表示（座標は要調整）
+    trackpoint0: trackpoint0 {
+        compatible = "cormoran,physical-layout-trackball";
+        display-name = "TrackPoint";
+        size = <60>;
+        x = <700>;
+        y = <100>;
     };
 };
 
@@ -74,12 +86,4 @@
 // Zephyr 4.x: P0.09/P0.10 (NFC) を GPIO として使う
 &uicr {
     nfct-pins-as-gpios;
-};
-
-trackpoint0: trackpoint0 {
-    compatible = "cormoran,physical-layout-trackball";
-    display-name = "TrackPoint";
-    size = <60>;
-    x = <700>;
-    y = <100>;
 };
