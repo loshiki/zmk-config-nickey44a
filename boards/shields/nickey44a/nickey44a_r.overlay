@@ -69,3 +69,8 @@
         };
     };
 };
+
+// Zephyr 4.x: P0.09/P0.10 (NFC) を GPIO として使う
+&uicr {
+    nfct-pins-as-gpios;
+};
